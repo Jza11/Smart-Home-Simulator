@@ -1,3 +1,5 @@
+package smarthome.sensors;
+
 public interface Sensor<T> {
     
     /**

@@ -1,6 +1,10 @@
+package smarthome.sensors;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
+
+import smarthome.strategies.ReadingStrategy;
 
 public abstract class BaseSensor<T> implements Sensor<T>{
 
