@@ -1,4 +1,4 @@
-package smarthoime.devices;
+package smarthome.devices;
 
 /**
  * Factory for devices
