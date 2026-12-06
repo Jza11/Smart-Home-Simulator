@@ -1,3 +1,17 @@
+package smarthome;
+
+import smarthome.devices.Device;
+import smarthome.devices.DeviceObserver;
+import smarthome.devices.DoorLockDevice;
+import smarthome.devices.LightDevice;
+import smarthome.observers.ConsoleObserver;
+import smarthome.observers.DoorObserver;
+import smarthome.observers.MotionObserver;
+import smarthome.observers.SmokeObserver;
+import smarthome.sensors.Sensor;
+import smarthome.sensors.SensorFactory;
+
+
 public class Simulator{
     public static void main(String[] args) {
         System.out.println("Temperature Sensor");
