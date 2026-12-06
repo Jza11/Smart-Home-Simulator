@@ -1,3 +1,8 @@
+package smarthome.observers;
+
+import smarthome.sensors.Sensor;
+import smarthome.sensors.SensorObserver;
+
 public class SmokeObserver implements SensorObserver<Boolean>{
     public void onReading(Sensor<Boolean> source, Boolean value){
         String status = value ? "SMOKE DETECTED!" : "clear";
