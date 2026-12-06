@@ -67,7 +67,7 @@ public class SmartHomeModel {
      * @return true if the id is used
      * @return false if the id is not used
      */
-    public boolean containsId(string id) {
+    public boolean containsId(String id) {
         for (Device d : devices) {
             if (d.getDeviceId().equalsIgnoreCase(id)) {
                 return true;
@@ -107,7 +107,7 @@ public class SmartHomeModel {
      * @param listener is the one to be removed
      * 
      */
-    public void removeListener(MOdelListener listener) {
-        listener.remove(listener);
+    public void removeListener(ModelListener listener) {
+        listeners.remove(listener);
     }
 }

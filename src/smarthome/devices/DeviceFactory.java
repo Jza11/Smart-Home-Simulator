@@ -13,6 +13,10 @@ public class DeviceFactory {
 
         private final String label;
 
+        Type(String label) {
+            this.label = label;
+        }
+
         @Override 
         public String toString() {
             return label;

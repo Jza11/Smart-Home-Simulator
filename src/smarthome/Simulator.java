@@ -1,6 +1,7 @@
 package smarthome;
 
 import smarthome.devices.Device;
+import smarthome.devices.DeviceFactory;
 import smarthome.devices.DeviceObserver;
 import smarthome.devices.DoorLockDevice;
 import smarthome.devices.LightDevice;
@@ -46,9 +47,9 @@ public class Simulator{
             livingRoomMovement.update();
         }
 
-        Device bedroomLight = new LightDevice("L-01", "Bedroom 1");
+        Device bedroomLight = DeviceFactory.createLight("L-01", "Bedroom 1");
 
-        Device livingLight = new LightDevice("L-02", "Living Room");
+        Device livingLight = DeviceFactory.createLight("L-02", "Living Room");
 
         DeviceObserver lightObs = (device, on) -> 
             System.out.println("Light " + device.getDeviceId() + " at " + device.getLocation() + " is now: " + (on ? "ON" : "OFF"));

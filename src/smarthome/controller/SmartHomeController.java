@@ -7,6 +7,7 @@ import javax.swing.Timer;
 
 import smarthome.commands.ActivateSensorCommand;
 import smarthome.commands.DeactivateSensorCommand;
+import smarthome.commands.Command;
 import smarthome.commands.CommandInvoker;
 import smarthome.commands.CommandListener;
 import smarthome.commands.DeactivateSensorCommand;
@@ -96,7 +97,7 @@ public class SmartHomeController implements SensorObserver<Boolean>, ModelListen
      * 
      */
     private void validate(String id, String location) {
-        if (id == null, || id.trim().isEmpty() || location == null || location.trim().isEmpty()){
+        if (id == null || id.trim().isEmpty() || location == null || location.trim().isEmpty()){
             throw new IllegalArgumentException("ID and location are required");
         }
 
@@ -196,7 +197,7 @@ public class SmartHomeController implements SensorObserver<Boolean>, ModelListen
      * Undo a commands using the invoker 
      */
     public void undo() {
-        inovoker.undo();
+        invoker.undo();
     }
     /**
      * Check if controller can undo by using the invoker
@@ -204,6 +205,22 @@ public class SmartHomeController implements SensorObserver<Boolean>, ModelListen
      */
     public boolean canUndo(){
         return invoker.canUndo();
+    }
+
+    /**
+     * Register a listener that is notified when commands are executed or undone
+     * @param listener the listener to add
+     */
+    public void addCommandListener(CommandListener listener) {
+        invoker.addListener(listener);
+    }
+
+    /**
+     * Remove a previously registered command listener
+     * @param listener the listener to remove
+     */
+    public void removeCommandListener(CommandListener listener) {
+        invoker.removeListener(listener);
     }
 
     /** Simulations */

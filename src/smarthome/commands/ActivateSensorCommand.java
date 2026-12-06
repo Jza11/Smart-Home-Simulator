@@ -15,7 +15,7 @@ public class ActivateSensorCommand implements Command {
      * Constructor of the class
      * 
      */
-    public ActivateSensorCommand(Sensor sensor) {
+    public ActivateSensorCommand(Sensor<?> sensor) {
         this.sensor = sensor; 
     }
 
@@ -42,7 +42,7 @@ public class ActivateSensorCommand implements Command {
      * Returns a small description of what happened.
      * 
      */
-    public void getDescription(){
+    public String getDescription(){
         return "Activate " + sensor;
     }
 }

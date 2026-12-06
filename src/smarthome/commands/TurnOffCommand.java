@@ -1,6 +1,6 @@
 package smarthome.commands;
 
-import smarthome.devices.device;
+import smarthome.devices.Device;
 import smarthome.devices.DoorLockDevice;
 
 /**

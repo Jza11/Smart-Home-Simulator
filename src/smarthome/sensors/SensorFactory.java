@@ -49,6 +49,7 @@ public class SensorFactory {
             case MOTION: return createMotionSensor(id, location);
             case SMOKE: return createSmokeDetector(id, location);
             case DOOR: return createDoorSensor(id, location);
+            default: throw new IllegalArgumentException("Unknown sensor type: " + type);
         }
     }
 

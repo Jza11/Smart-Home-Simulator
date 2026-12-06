@@ -36,7 +36,7 @@ public class CommandInvoker {
         command.undo();
 
         for (CommandListener l : listeners) {
-            l.onUndone();
+            l.onUndone(command);
         }
      
        return true;

@@ -1,5 +1,7 @@
 package smarthome.strategies;
 
+import smarthome.devices.DoorLockDevice;
+
 public class LockStateStrategy implements ReadingStrategy<Boolean>{
 
     // Door Device or only the actual lock

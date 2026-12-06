@@ -6,5 +6,5 @@ package smarthome.commands;
  */
 public interface CommandListener{
     void onExecuted(Command command);
-    void unDOne(Command command);
+    void onUndone(Command command);
 }

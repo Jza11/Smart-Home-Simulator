@@ -15,7 +15,7 @@ public class DeactivateSensorCommand implements Command {
      * Constructor of the class
      * 
      */
-    public DeactivateSensorCommand(Sensor sensor) {
+    public DeactivateSensorCommand(Sensor<?> sensor) {
         this.sensor = sensor; 
     }
 
@@ -43,7 +43,7 @@ public class DeactivateSensorCommand implements Command {
      * Returns a small description of what happened.
      * 
      */
-    public void getDescription(){
+    public String getDescription(){
         return "Deactivate " + sensor;
     }
 }
