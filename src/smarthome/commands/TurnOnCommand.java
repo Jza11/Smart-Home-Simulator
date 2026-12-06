@@ -37,10 +37,10 @@ public class TurnOnCommand implements Command {
         wasOn = device.isOn();
         device.turnOn();
     }
-     /**
-     * Undo the command
-     * 
-     */
+    /**
+    * Undo the command
+    * 
+    */
     public void undo(){
         if (!wasOn) {
             device.turnOff();
