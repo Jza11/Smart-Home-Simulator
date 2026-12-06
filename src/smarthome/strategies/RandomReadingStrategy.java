@@ -1,3 +1,5 @@
+package smarthome.strategies;
+
 import java.util.Random;
 
 public class RandomReadingStrategy implements ReadingStrategy<Double>{
