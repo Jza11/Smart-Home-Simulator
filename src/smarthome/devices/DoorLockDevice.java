@@ -1,5 +1,16 @@
+package smarthome.devices;
+
+/**
+ * A lock for a door. It checks whenever the door is locked or not
+ * 
+ */
 public class DoorLockDevice extends BaseDevice {
-    DoorLockDevice(String deviceId, String location){
+
+    /**
+     * Constructor of the class
+     * 
+     */
+    public DoorLockDevice(String deviceId, String location){
         super(deviceId, location);
     }
     
@@ -12,6 +23,7 @@ public class DoorLockDevice extends BaseDevice {
     protected void performTurnOff(){
         System.out.println("Unlocked");
     }
+
 
     public boolean isLocked() {
         // Where we consider on to be locked. 

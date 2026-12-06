@@ -1,3 +1,5 @@
+package smarthome.devices;
+
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.Objects;
 import java.util.List;
@@ -20,6 +22,7 @@ public abstract class BaseDevice implements Device {
     /**
      * 
      * Retrieve the id of the Device
+     * @return deviceId is the id of the device
      */
     public String getDeviceId(){
         return deviceId;
@@ -27,6 +30,7 @@ public abstract class BaseDevice implements Device {
 
     /**
      *  Retrieve the location where the device is located
+     * @return location where the sensor is
      */
     public String getLocation() {
         return location;

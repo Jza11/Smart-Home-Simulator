@@ -1,4 +1,6 @@
-public interface Device{
+package smarthome.devices;
+
+public interface Device {
     
     /**
      * 

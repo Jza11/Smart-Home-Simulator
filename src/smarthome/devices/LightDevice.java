@@ -1,3 +1,5 @@
+package smarthome.devices;
+
 /**
  * This class is implementing the specific steps for the general method turn on and turn off following
  * the behavior of a light. 
