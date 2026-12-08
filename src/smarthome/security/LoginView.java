@@ -11,8 +11,11 @@ import java.util.function.BiPredicate;
  */
 public class LoginView extends JFrame {
 
-    private final JTextField userField = new JTextField(16);
-    private final JPasswordField passwordField = new JPasswordField(16);
+    private static final float TEXT_SIZE = 20f;    // size of labels, fields, and button text
+    private static final float TITLE_SIZE = 30f;
+
+    private final JTextField userField = new JTextField(24);
+    private final JPasswordField passwordField = new JPasswordField(24);
     private final JLabel errorLabel = new JLabel(" ");
     private final BiPredicate<String, char[]> authenticator;
 
@@ -24,27 +27,31 @@ public class LoginView extends JFrame {
         setResizable(false);
 
         JPanel form = new JPanel(new GridBagLayout());
-        form.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
+        form.setBorder(BorderFactory.createEmptyBorder(40, 56, 40, 56));
         GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(4, 4, 4, 4);
+        c.insets = new Insets(10, 10, 10, 10);
         c.anchor = GridBagConstraints.WEST;
 
         JLabel title = new JLabel("Smart Home Control Panel");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 16f));
+        title.setFont(title.getFont().deriveFont(Font.BOLD, TITLE_SIZE));
         c.gridx = 0; c.gridy = 0; c.gridwidth = 2;
         form.add(title, c);
 
         c.gridwidth = 1;
-        c.gridy = 1; c.gridx = 0; form.add(new JLabel("Username"), c);
-        c.gridx = 1;              form.add(userField, c);
-        c.gridy = 2; c.gridx = 0; form.add(new JLabel("Password"), c);
-        c.gridx = 1;              form.add(passwordField, c);
+        c.insets = new Insets(18, 10, 10, 10);   // a bit of extra space below the title
+        c.gridy = 1; c.gridx = 0; form.add(bigger(new JLabel("Username")), c);
+        c.gridx = 1;              form.add(bigger(userField), c);
+        c.insets = new Insets(10, 10, 10, 10);
+        c.gridy = 2; c.gridx = 0; form.add(bigger(new JLabel("Password")), c);
+        c.gridx = 1;              form.add(bigger(passwordField), c);
 
+        bigger(errorLabel);
         errorLabel.setForeground(new Color(0xC62828));
         c.gridy = 3; c.gridx = 0; c.gridwidth = 2;
         form.add(errorLabel, c);
 
-        JButton signIn = new JButton("Sign in");
+        JButton signIn = bigger(new JButton("Sign in"));
+        signIn.setMargin(new Insets(10, 32, 10, 32));
         signIn.addActionListener(e -> attemptLogin());
         c.gridy = 4; c.anchor = GridBagConstraints.EAST;
         form.add(signIn, c);
@@ -53,6 +60,12 @@ public class LoginView extends JFrame {
         add(form);
         pack();
         setLocationRelativeTo(null);
+    }
+
+    /** Enlarges a component's font to TEXT_SIZE and returns the component. */
+    private static <T extends JComponent> T bigger(T component) {
+        component.setFont(component.getFont().deriveFont(TEXT_SIZE));
+        return component;
     }
 
     private void attemptLogin() {

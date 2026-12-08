@@ -2,6 +2,8 @@ package smarthome.view;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -36,6 +38,15 @@ public class SmartHomeView extends JFrame implements Dashboard, CommandListener,
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final Color OK_COLOR = new Color(0x2E7D32);
     private static final Color ERROR_COLOR = new Color(0xC62828);
+
+    // Text scaling: at the reference window size, text is BASE_SCALE times the
+    // normal Swing size. A bigger window (e.g. maximized) scales it up further.
+    private static final float BASE_SCALE = 1.35f;
+    private static final float MAX_SCALE = 3.0f;
+    private static final int REF_WIDTH = 1080;
+    private static final int REF_HEIGHT = 760;
+
+    private float textScale = BASE_SCALE;
 
     private final SmartHomeController controller;
     private final List<SensorPanel<?>> sensorPanels = new ArrayList<>();
@@ -84,8 +95,20 @@ public class SmartHomeView extends JFrame implements Dashboard, CommandListener,
         controller.addCommandListener(this);
         model.addListener(this);
 
-        setSize(1080, 760);
+        // Start at 80% of the screen (never smaller than the reference size)
+        Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(Math.max(REF_WIDTH, (int) (screen.width * 0.8)),
+                Math.max(REF_HEIGHT, (int) (screen.height * 0.8)));
         setLocationRelativeTo(null);
+
+        // Re-scale the text whenever the window changes size (including maximize)
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                rescaleText();
+            }
+        });
+        rescaleText();
     }
 
     // ---- Dashboard (Proxy pattern: real subject) ----
@@ -139,6 +162,18 @@ public class SmartHomeView extends JFrame implements Dashboard, CommandListener,
         return scroll;
     }
 
+    // ---- text scaling ----
+
+    /** Computes the text scale from the window size and applies it to every component. */
+    private void rescaleText() {
+        float bySize = Math.min((float) getWidth() / REF_WIDTH, (float) getHeight() / REF_HEIGHT);
+        float scale = Math.min(MAX_SCALE, BASE_SCALE * Math.max(1f, bySize));
+        textScale = scale;
+        SwingUtil.scaleFonts(getContentPane(), textScale);
+        getContentPane().revalidate();
+        getContentPane().repaint();
+    }
+
     // ---- user actions ----
 
     /** Send the form to the controller, which builds the component with the right factory. */
@@ -177,7 +212,9 @@ public class SmartHomeView extends JFrame implements Dashboard, CommandListener,
 
     @Override
     public void onDeviceAdded(Device device) {
-        devicesPanel.add(new DevicePanel(device, controller));
+        DevicePanel panel = new DevicePanel(device, controller);
+        SwingUtil.scaleFonts(panel, textScale);       // match the current text size
+        devicesPanel.add(panel);
         devicesPanel.revalidate();
         devicesPanel.repaint();
     }
@@ -185,6 +222,7 @@ public class SmartHomeView extends JFrame implements Dashboard, CommandListener,
     @Override
     public void onSensorAdded(Sensor<?> sensor) {
         SensorPanel<?> panel = createSensorPanel(sensor);
+        SwingUtil.scaleFonts(panel, textScale);       // match the current text size
         sensorPanels.add(panel);
         sensorsPanel.add(panel);
         sensorsPanel.revalidate();
